@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureGlow Naturals | Skincare Redefined</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #faf8f5;
+      color: #333;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #e7efe6;
+      padding: 10px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .logo-container img {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      margin-right: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      color: #2f5d3a;
+      font-size: 1.9em;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #2f5d3a;
+      border-bottom: 2px solid #2f5d3a;
+    }
+
+    /* Hero Section with gradient */
+    .hero {
+      background: linear-gradient(to bottom right, #1c4b2c, #77c27a);
+      height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_HL4zGqxI_PF7kQKr1X73jgGJvwbps3L9hw&s') center/cover no-repeat;
+      opacity: 0.25;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background-color: #2f5d3a;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #234b2c;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 999;
+    }
+
+    .popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      color: #333;
+      max-width: 400px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .popup-content h3 {
+      color: #2f5d3a;
+      margin-bottom: 10px;
+    }
+
+    .popup-content button {
+      background-color: #2f5d3a;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.95em;
+    }
+
+    .popup-content button:hover {
+      background-color: #234b2c;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #2f5d3a;
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: auto;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* Product Carousel */
+    .products {
+      background-color: #f2ede7;
+      padding: 70px 60px;
+      text-align: center;
+    }
+
+    .products h2 {
+      color: #2f5d3a;
+      font-size: 2.2em;
+      margin-bottom: 40px;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      background: white;
+      flex: 0 0 260px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      padding: 15px 0 5px;
+      color: #2f5d3a;
+    }
+
+    .product-card p {
+      padding: 0 15px 20px;
+      color: #555;
+      font-size: 0.9em;
+    }
+
+    /* Reviews Section */
+    .reviews {
+      padding: 80px 60px;
+      background-color: #f2ede7;
+      text-align: center;
+    }
+
+    .reviews h2 {
+      color: #2f5d3a;
+      font-size: 2.2em;
+      margin-bottom: 30px;
+    }
+
+    .review-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .review {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      max-width: 300px;
+    }
+
+    .review p {
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .review h4 {
+      color: #2f5d3a;
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 70px 60px;
+      text-align: center;
+      background-color: #faf8f5;
+    }
+
+    .map-section h2 {
+      color: #2f5d3a;
+      font-size: 2em;
+      margin-bottom: 25px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #e7efe6;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9em;
+      color: #333;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    .social-icons img {
+      width: 24px;
+      margin: 0 8px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      .about, .products, .reviews {
+        padding: 60px 30px;
+      }
+      .carousel {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="PureGlow Logo">
+      <h1>PureGlow Naturals</h1>
+    </div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#map">Locate Us</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Nature’s Touch for Your Skin</h2>
+      <p>Experience the essence of beauty through nature’s finest ingredients.</p>
+      <button class="btn" id="shopNowBtn">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Thank You!</h3>
+      <p>We’re so glad you’re choosing PureGlow Naturals. Your glow journey begins now 🌿</p>
+      <button id="closePopup">Close</button>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <h2>About PureGlow Naturals</h2>
+    <p>At PureGlow Naturals, we merge natural ingredients with modern skincare science to create luxurious products that nourish, rejuvenate, and empower your skin. Our mission is simple — to bring you closer to nature’s true glow.</p>
+  </section>
+
+  <section class="products" id="products">
+    <h2>Our Bestsellers</h2>
+    <div class="carousel">
+      <div class="product-card">
+        <img src="https://www.nepal.ubuy.com/productimg/?image=aHR0cHM6Ly9tLm1lZGlhLWFtYXpvbi5jb20vaW1hZ2VzL0kvNDFCeFIxWUdSMkwuX1NMMTAwMF8uanBn.jpg" alt="Hydrating Face Cream">
+        <h3>Hydrating Face Cream</h3>
+        <p>Deep nourishment for silky-soft, glowing skin.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2025/2/491569989/KF/KI/TU/241766733/gentle-purity-cleanser.jpeg" alt="Allogental Cleanser">
+        <h3>Allogental Cleanser</h3>
+        <p>Refreshing cleanser that removes dirt and hydrates naturally.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0MRjYbtp87ph9c7zvC39Cfy2xHG18QjDk3g&s" alt="Rose Radiance Serum">
+        <h3>Rose Radiance Serum</h3>
+        <p>Brightens dull skin and reduces blemishes with rose essence.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:540/1121952/w4lvtZ4vca-8809668016253_1.jpg" alt="Green Tea Detox Mask">
+        <h3>Green Tea Detox Mask</h3>
+        <p>Purifies pores and revitalizes your skin with antioxidants.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <h2>What Our Customers Say</h2>
+    <div class="review-boxes">
+      <div class="review">
+        <p>“The Rose Serum made my skin glow within a week. Love it!”</p>
+        <h4>- Aisha K.</h4>
+      </div>
+      <div class="review">
+        <p>“PureGlow products feel luxurious and gentle — my skin thanks me daily!”</p>
+        <h4>- Priya S.</h4>
+      </div>
+      <div class="review">
+        <p>“Finally found eco-friendly skincare that truly works wonders.”</p>
+        <h4>- Meera R.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section" id="map">
+    <h2>Find Us Here</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.9025538126063!2d72.8776554148019!3d19.07609048708557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63e7d29b2f3%3A0x18164e1b0fd1c5a2!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1690123456789!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <footer>
+    <p>📞 +91 98765 43210 | ✉ hello@pureglownaturals.com</p>
+    <div class="social-icons">
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+    </div>
+    <p>© 2025 PureGlow Naturals | Crafted with 🌿 in India</p>
+  </footer>
+
+  <script>
+    const shopBtn = document.getElementById('shopNowBtn');
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('closePopup');
+    const navLinks = document.querySelectorAll('nav a');
+
+    shopBtn.addEventListener('click', () => popup.classList.add('active'));
+    closePopup.addEventListener('click', () => popup.classList.remove('active'));
+
+    // Highlight active link on scroll
+    window.addEventListener('scroll', () => {
+      let fromTop = window.scrollY + 80;
+      navLinks.forEach(link => {
+        const section = document.querySelector(link.hash);
+        if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
